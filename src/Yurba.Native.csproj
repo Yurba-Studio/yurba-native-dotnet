@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The C# API of YurbaNative. dotnet pack also puts yurba-native.dll from the YurbaNative build next to it
+       (runtimes/win-x64/native). -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Yurba.Native</RootNamespace>
+    <AssemblyName>Yurba.Native</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>Yurba.Native</PackageId>
+    <Version>0.1.0</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Yurba</Copyright>
+    <Description>Windows desktop apps in HTML, CSS and JavaScript with C# functions for their pages: one exe, one process, native windows. Windows x64.</Description>
+    <PackageTags>html;desktop;app;webview;windows</PackageTags>
+
+    <!-- the folder with the native yurba-native.dll -->
+    <YurbaNativeDist Condition="'$(YurbaNativeDist)' == ''">$(MSBuildThisFileDirectory)..\..\YurbaNative\dist\x64-release\</YurbaNativeDist>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(YurbaNativeDist)yurba-native.dll" Condition="Exists('$(YurbaNativeDist)yurba-native.dll')"
+          Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
+    <!-- the DLL CRT the native DLL is built against, next to it -->
+    <None Include="$(YurbaNativeDist)vcruntime140*.dll;$(YurbaNativeDist)msvcp140*.dll"
+          Pack="true" PackagePath="runtimes\win-x64\native\" Visible="false" />
+  </ItemGroup>
+</Project>
