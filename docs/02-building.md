@@ -32,7 +32,8 @@ dotnet run -c Release
 ## Using it in a program
 
 Reference `src/Yurba.Native.csproj` or the `Yurba.Native` package. The program runs on Windows x64 with
-`yurba-native.dll` and the CRT DLLs next to it (the package brings them). `App` checks the DLL's `yn_api_version`
+`yurba-native.dll`, `yurba-native.snapshot.bin` (a faster first start) and the CRT DLLs next to it (the package brings
+them). `App` checks the DLL's `yn_api_version`
 against the version the library was written for. For WebGL in the pages, ship ANGLE's `libEGL.dll` and
 `libGLESv2.dll` next to `yurba-native.dll`.
 
@@ -45,7 +46,7 @@ dotnet pack -c Release -o <folder>
 
 [`dotnet pack`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-pack) makes `Yurba.Native.<version>.nupkg`
 with `lib/netstandard2.1/Yurba.Native.dll` and, from the same `YurbaNativeDist` folder, `yurba-native.dll` (when it was
-found) and the CRT DLLs it is built against in `runtimes/win-x64/native`. The version is `<Version>` in
+found), `yurba-native.snapshot.bin` and the CRT DLLs it is built against in `runtimes/win-x64/native`. The version is `<Version>` in
 `src/Yurba.Native.csproj`.
 
 Next: [API](03-api.md).

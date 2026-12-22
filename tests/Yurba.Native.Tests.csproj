@@ -13,6 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="..\src\Yurba.Native.csproj" />
     <None Include="$(YurbaNativeDist)yurba-native.dll" Link="yurba-native.dll" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(YurbaNativeDist)yurba-native.snapshot.bin" Link="yurba-native.snapshot.bin" CopyToOutputDirectory="PreserveNewest"
+          Condition="Exists('$(YurbaNativeDist)yurba-native.snapshot.bin')" />
     <None Include="$(YurbaNativeDist)vcruntime140*.dll;$(YurbaNativeDist)msvcp140*.dll" CopyToOutputDirectory="PreserveNewest" Visible="false" />
   </ItemGroup>
 </Project>
